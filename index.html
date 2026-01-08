@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>John Smithson | Portfolio</title>
+
+<style>
+:root {
+  --primary: #4da3ff;
+  --dark: #020617;
+  --glass: rgba(255,255,255,0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, var(--dark));
+  color: #e5e7eb;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 15px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  z-index: 1000;
+}
+
+nav h1 {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+nav h1 span {
+  color: var(--primary);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #e5e7eb;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+.hero {
+  text-align: center;
+  animation: fadeUp 1.5s ease;
+}
+
+.hero h2 {
+  font-weight: 300;
+  letter-spacing: 3px;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+.hero h1 {
+  font-size: 64px;
+  letter-spacing: 4px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  padding: 100px 10%;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+  animation: fadeUp 1.2s ease;
+}
+
+h3 {
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+/* ---------- PROFILE ---------- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+
+p, li {
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* ---------- SKILLS ---------- */
+.skill {
+  margin-bottom: 15px;
+}
+
+.bar {
+  height: 8px;
+  background: #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #38bdf8);
+  width: 0;
+  animation: loadSkill 2s forwards;
+}
+
+/* ---------- TIMELINE ---------- */
+.timeline {
+  position: relative;
+  margin-left: 20px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--primary);
+}
+
+.event {
+  padding-left: 30px;
+  margin-bottom: 40px;
+}
+
+.event span {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* ---------- CONTACT ---------- */
+.contact li {
+  list-style: none;
+  margin-bottom: 10px;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loadSkill {
+  from { width: 0; }
+  to { width: var(--level); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width: 900px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  nav ul {
+    gap: 15px;
+  }
+  .hero h1 {
+    font-size: 48px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>JOHN <span>SMITHSON</span></h1>
+  <ul>
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="hero">
+    <h1>JOHN <span>SMITHSON</span></h1>
+    <h2>SENIOR MARKETING EXECUTIVE</h2>
+  </div>
+</header>
+
+<!-- PROFILE -->
+<section id="profile">
+  <div class="glass profile-grid">
+    <div>
+      <h3>PROFILE</h3>
+      <p>
+        Strategic marketing executive with proven expertise in leadership,
+        client relations, accounting coordination, and digital growth.
+      </p>
+    </div>
+
+    <div>
+      <h3>CONTACT DETAILS</h3>
+      <ul class="contact">
+        <li>📞 234-235-5678</li>
+        <li>✉ your@email.com</li>
+        <li>🌐 yourwebsite.com</li>
+        <li>🐦 @yoursocialprofile</li>
+        <li>💼 LinkedIn: yoursocialprofile</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="glass">
+    <h3>WORK EXPERIENCE</h3>
+    <div class="timeline">
+      <div class="event">
+        <h4>Your Position Here</h4>
+        <span>Company Name | Nov 2015 – Present</span>
+        <p>Leading marketing strategy, teams, and client initiatives.</p>
+      </div>
+      <div class="event">
+        <h4>Your Position Here</h4>
+        <span>Company Name | Jan 2014 – Oct 2015</span>
+        <p>Campaign management and customer engagement optimization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="glass">
+    <h3>PROFESSIONAL SKILLS</h3>
+
+    <div class="skill"><span>Team Management</span>
+      <div class="bar"><div class="fill" style="--level:90%"></div></div>
+    </div>
+
+    <div class="skill"><span>Client Liaison</span>
+      <div class="bar"><div class="fill" style="--level:85%"></div></div>
+    </div>
+
+    <div class="skill"><span>Accounting</span>
+      <div class="bar"><div class="fill" style="--level:75%"></div></div>
+    </div>
+
+    <div class="skill"><span>Software Development</span>
+      <div class="bar"><div class="fill" style="--level:70%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="glass">
+    <h3>GET IN TOUCH</h3>
+    <p>
+      Interested in collaboration, leadership roles, or consulting?
+      Let’s connect and build something impactful.
+    </p>
+  </div>
+</section>
+
+</body>
+</html>
